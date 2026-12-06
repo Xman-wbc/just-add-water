@@ -1,0 +1,92 @@
+JUST ADD WATER  -  underwater security-camera horror game
+=====================================================================
+
+AT A GLANCE
+  Engine ........... Unity 6 (6000.0.35f1), Universal Render Pipeline (URP)
+  Language ......... C#
+  Worked on ........ June 6 - June 11, 2025 (about five days)
+  Status ........... Work in progress - environment, camera system and
+                     atmosphere are built; no win/lose condition or enemy yet.
+  Latest version ... Assets/updatedwaterdetail.unity  (last saved June 10, 2025)
+
+WHAT IT IS
+  An atmospheric first-person-style horror game set inside an underwater
+  station / submarine. The player works a control room: walking up to a
+  control desk and using buttons to flip through security-camera feeds that
+  show on monitors, and to move and rotate the cameras, while schools of fish
+  swim past outside and the hull creaks around them.
+
+  [TO FILL IN: add a sentence on where the game was headed - what the player is
+  watching for on the cameras and what the threat was going to be.]
+
+FEATURES
+  - Working security-camera system: 4 in-world cameras render live to monitor
+    screens (render textures); "next" and "previous" buttons cycle the feed,
+    with a button-press animation
+  - Look-at interaction: aim at a button and a prompt appears, press E to use
+    it (raycast based)
+  - Control-desk buttons that push a remote camera forward/back and rotate it
+    left/right, with a small cone indicator that turns to match and a
+    blinking signal light
+  - Fish that swim patrol routes between waypoints and turn smoothly to face
+    where they are going (several schools, dozens of waypoints)
+  - Sound design: looping underwater ambience, random submarine creaks and
+    whale sounds played at random 30-200 second intervals in 3D, and
+    footstep sounds timed to walking speed
+  - Player movement with a mouse-controlled orbit camera
+  - Dark, moody lighting with around 50 spot lights, water surfaces, rocks,
+    rubble, pipes and metal interiors built with ProBuilder
+
+CONTROLS  (read from the scripts)
+  W A S D ......... move
+  Mouse ........... look / orbit camera
+  E ............... press the camera button you are looking at
+  Left click ...... press control-desk buttons
+
+CODE WRITTEN FOR THIS GAME  (all in Assets/)
+  security_cam_system.cs ......... cycles which security camera is live
+  interaction.cs ................. raycast "look at it and press E" system
+  ControlDeskButton.cs ........... button that moves a remote camera
+  ControlDeskRotateButton.cs ..... button that rotates a camera + indicator
+  BallButton.cs .................. button with hover crosshair + blink light
+  FishPatrol.cs .................. waypoint patrol movement for fish
+  SubmarineAmbientAudio.cs ....... random ambient creaks and sonar sounds
+  PlayerCameraController.cs ...... movement, orbit camera, footsteps
+  MouseLook.cs, WSADMovement.cs .. earlier movement scripts
+  YAxisOscillator.cs ............. sweeps an object side to side
+                                   (security-camera pan)
+
+SKILLS THIS SHOWS
+  Gameplay scripting in C#, render textures / multi-camera setups, raycast
+  interaction, coroutines, simple AI movement along waypoints, audio design,
+  lighting and atmosphere, level building with ProBuilder.
+
+THIRD-PARTY ASSETS USED  (credit these; see licensing note in ..\README.txt)
+  Models/textures: Alstra Infinite Fish PolyPack, CGSoul Emperor Angelfish,
+  Backrock Studios LowPoly Animals, BrokenVector LowPoly Dungeon, DBK rubble
+  and building parts, AngeloMaN87 Military Fantasy Props, Warehouse pack,
+  Free Rocks, Rocks and Boulders 2, Rubble and Debris Sample, Snowconesolid
+  Super Beach Pack, GolemKin Beach Umbrella, Jiggly Bubble Free, Texture_Me
+  ground textures, Yughues Free Metal and Sand Materials, concrete pipes pack.
+  Tools: IgniteCoders Simple Water Shader, DevotedLlama Circle Generator.
+  Audio: free underwater / submarine / footstep sound clips (mp3).
+
+HOW TO OPEN IT
+  1. Install Unity 6000.0.35f1 through Unity Hub.
+  2. In Unity Hub choose Add > Add project from disk and pick this folder.
+  3. Open the scene Assets/updatedwaterdetail.unity and press Play.
+     (Build Settings still points at the empty SampleScene - add
+     updatedwaterdetail to the build list before making a build.)
+
+WHAT WAS LEFT OUT OF THIS COPY
+  - 17 older scene saves (update1, updatecameras, updatefishes, updatedayone,
+    updatedaytwo, updatedaythree, updateshowedtheparents ...).
+  - Unity's Library / Temp / Logs / UserSettings folders (auto-regenerated).
+  Everything is still in the original project folder on the PC at
+  C:\Users\wescr\Just Add Water.
+
+NOTES BEFORE PUTTING IT ON GITHUB
+  - This folder is about 1.9 GB, nearly all of it downloaded asset packs
+    (the metal materials pack alone is ~590 MB). Git LFS is required.
+  - Many of the imported packs are probably only partly used. Deleting unused
+    packs inside the Unity editor would shrink the repo dramatically.
